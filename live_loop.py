@@ -20,7 +20,7 @@ Once at start:
 Once after the close (15:05):
     company details for every stock (they barely change during the day)
 
-Trading days and hours are Nepal time. Monday to Friday, 11:00-15:00.
+Trading days and hours are Nepal time. Sunday to Friday, 11:00-15:00.
 The script starts a few minutes early, waits for the open, and exits at 15:10.
 
 Usage:
@@ -41,7 +41,7 @@ import fetch_watchlist as fw
 import index_graphs as ig
 
 NEPAL_TZ = pytz.timezone("Asia/Kathmandu")
-TRADING_WEEKDAYS = {0, 1, 2, 3, 4}          # Monday to Friday (Nepal)
+TRADING_WEEKDAYS = {6, 0, 1, 2, 3, 4}       # Sunday to Friday (Nepal); only Saturday is closed
 START_WAIT_FROM = dtime(10, 45)             # script may begin waiting from here
 OPEN_AT = dtime(10, 58)                     # first fetch, a little before the 11:00 open
 FINAL_HEAVY_AT = dtime(15, 5)               # one last full pass after the close

@@ -14,7 +14,7 @@ name: Live market loop
 on:
   schedule:
     # 10:50 Nepal time = 05:05 UTC, Monday to Friday
-    - cron: "5 5 * * 1,2,3,4,5"
+    - cron: "5 5 * * 0,1,2,3,4,5"
   workflow_dispatch: {}
 
 concurrency:
