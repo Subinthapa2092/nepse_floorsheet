@@ -1,0 +1,18 @@
+name: Fill real intraday floorsheet history from ShareHub
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */4 * * *"   # every 4 hours; each run continues where the last one left off
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330   # 5.5 hours; the script stops itself after 5 hours, well inside this
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests supabase python-dotenv
+      - run: python scripts/fetch_sharehub_floorsheet_history_gh.py --start 2025-12-13 --end 2026-12-09 --budget-hours 5
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
