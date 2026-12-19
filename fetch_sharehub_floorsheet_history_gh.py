@@ -35,7 +35,11 @@ except ImportError:
 
 BASE = "https://sharehubnepal.com/live/api/v2/floorsheet"
 DEFAULT_START = "2025-12-13"
-DEFAULT_END = "2026-12-09"
+# Was a fixed date (2026-12-09) left over from the first one-time backfill --
+# every scheduled run kept re-checking the same already-finished range and
+# never moved forward. "Yesterday" means each run's default end date keeps
+# advancing on its own, so this never goes stale again the same way.
+DEFAULT_END = (date.today() - timedelta(days=1)).isoformat()
 PAGE_SIZE = 100
 HEADERS = {
     "User-Agent": "Arthotix-research/1.0 (+https://arthotix.com; gentle sequential fetch, own use)",
